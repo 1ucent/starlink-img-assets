@@ -59,36 +59,62 @@ constantTableSize, offsetToConstantTable, sourceFileIndex, flags
    tables (per-object anchors + geometry).
 4. Emit QML/HTML from the reconstructed object tree; feed the emulator.
 
-## BREAKTHROUGH (latest)
+## SOLVED — the QV4 format (Qt 5.5.1), verified working
 
-- **QV4 string record format confirmed by direct inspection**:
-  `[u32 flags][i32 size][size*utf16le chars][pad to 8]`
-  (e.g. `flags=0 size=7 "QtQuick"` at `0x1727000`).
-- **Every unit's table starts with "QtQuick"** and **ends with its own qrc path**
-  (e.g. `qrc:///qml_production/layouts/tunersat/SatHomeScreen.qml`), then
-  `'context scope'`.
-- Tool **`qv4/qv4_units.py`** enumerates units deterministically → **218 units**,
-  full string tables → `qv4/units.json` (410 KB). Verified run.
-- Radio unit example: 148 strings @ `0x1727000`, including `AudioOutput`,
-  `rightButtonBarWidth`, `mediaMetadata1..6`, `mediaMetadata_image1..4Source`,
-  `expression for ...`, and its own source path.
+Magic is **`"qv4cdata"`** (ASCII, 8 bytes) — this is why every earlier scan failed.
+Units are embedded uncompressed in the binary. **425 units** found.
 
-### Header hunt — rejected hypotheses (do not repeat)
+```
+Unit (96 B, #pragma pack(1)):
+  char magic[8]         = "qv4cdata"
+  qint16 architecture; qint16 version;
+  quint32 unitSize; quint32 flags;      // 0x7 = IsJavascript|IsQml|StaticData
+  uint nStr, offStr; uint nFunc, offFunc; uint nLookup, offLookup;
+  uint nRegexp, offRegexp; uint nConst, offConst; uint nClass, offClass;
+  qint32 rootFunc; quint32 sourceIdx;
+  quint32 nImports, offImports; quint32 nObjects, offObjects; quint32 rootObject;
+```
+- **String table** = `uint32 offsets[nStr]` at `unit + offStr`; each offset is
+  **unit-relative** and points at a `String` record `[u32 flags][i32 size][utf16][pad8]`.
+- **Objects** = `uint32 offsets[nObjects]` at `unit + offObjects` (unit-relative).
+- `Object` = **60 B** packed: `inheritedTypeNameIndex, idIndex, indexOfDefaultProperty,
+  nFunctions, offsetToFunctions, nProperties, offsetToProperties, nSignals,
+  offsetToSignals, nBindings, offsetToBindings, Location location,
+  Location locationOfIdProperty`
+- `Property` = **32 B**: `nameIndex, type, {customTypeNameIndex|aliasIdValueIndex},
+  flags, Location location, Location aliasLocation`
+- `Binding` = **36 B** packed: `propertyNameIndex, u32(flags:16|type:16),
+  union{u8 b|double d|u32 compiledScriptIndex|u32 objectIndex|TranslationData} (8),
+  stringIndex, Location location, Location valueLocation`
+- Binding `type`: 0 Invalid, 1 Bool, 2 Number, 3 String, 4 Translation,
+  5 TranslationById, **6 Script**, 7 Object, 8 Attached, 9 Group
 
-- `qtVersion == 0x050501` anywhere → only 1 hit (`0x20601cc`) = **QNX ELF note**
-  (contains "QNX" `0x00584e51`, "GNU" `0x00554e47`), not a unit.
-- `unitSize == offsetToStringTable` and `offsetToStringTable == table - base`
-  → **0 candidates** in ±0x9000 around the radio table.
-- Reading a 17×u32 header at `0x1725120` / `0x1725374` → values are table data
-  (`0x1b, 0x48, 0x1f…`), not a header.
-- An ascending u32 array sits immediately before the radio table
-  (`0x1726DA4…0x1726FF4`, 148 entries, `0x1ee0 … 0x40e0`); `0x1ee0` equals
-  `table - 0x1725120`, so that array is unit-relative — but the header at that
-  base does not decode with the assumed 5.5 layout.
-- **Next idea:** fetch the exact `Unit` struct body (it was truncated in the
-  earlier fetch) and/or use the `qqmlcompiler_p.h` `QmlUnit` wrapper; the QML
-  cache in 5.5 may prefix units with a cache header, which would explain the
-  missing match.
+### Proof (SatHomeScreen.qml @ 0x1725118 — 11 objects, 41 functions, 10 imports)
+```
+[0] AudioOutput     rightButtonBarWidth = 165        (number)
+[1] MediaMetadata   mediaMetadata5Visible = True / mediaMetadata6Visible = False
+[4] RightButtonBar  Btn4ButtonIconX = 50, Btn4ButtonIconY = 5, Btn4LabelY = 40
+```
+Numbers/booleans/object-refs come out directly. **Script bindings (type 6) still
+show empty** — their bytecode is in `compiledScriptIndex` → needs the Moth
+disassembler (next step).
+
+### Working artifacts
+| File | What |
+|---|---|
+| `qv4/qv4_extract.py` | full unit parser → objects/properties/bindings |
+| `qv4/units_decompiled.json` | **all 425 units decompiled** (4.8 MB) |
+| `qv4/qv4_find_units.py` | header scanner |
+| `qv4/qv4_units.py` | string-table enumerator (215 units by QtQuick signature) |
+| `qv4/NOTES.md` | Qt 5.5.1 struct + Moth opcode reference |
+
+### NEXT
+1. Moth disassembler for function bytecode → evaluate `Type_Script` bindings
+   (that's where `width: parent.width - 20`, `anchors.fill: parent` live).
+2. Walk `nObjects`/`rootObject` into a tree (parent = the object whose binding
+   referenced it; child refs appear as `type 7 <object N>`).
+3. Emit QML/HTML from the tree; drive the emulator.
+
 
 ## WORKING ARTIFACTS
 
