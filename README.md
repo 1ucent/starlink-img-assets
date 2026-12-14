@@ -58,6 +58,7 @@ Everything that is not channel art:
 
 ## Regenerating
 
-The parent folder contains `collect_all_images.ps1`. It scans the whole
-`starlink_extracted` tree, detects images by extension **and** by magic bytes,
-de-dupes by SHA-256, routes `channelart` into `album_art\`, and writes the index.
+The parent working directory (not committed here) holds `collect_all_images.ps1`.
+It scans the whole `starlink_extracted` tree, detects images by extension **and**
+by magic bytes, de-dupes by SHA-256, routes `channelart` into `album_art\`, and
+writes the index.
