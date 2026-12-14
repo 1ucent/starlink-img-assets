@@ -1,0 +1,742 @@
+# Per-QML-unit asset references mined from hmi/Andromeda
+# UTF-16LE string constants, each image path bound to its nearest qrc qml unit
+
+## qrc:///qml_production/assets/buttons/AlertButton.qml   (4 asset refs)
+    /img_production/Button/darkButtonEnabled.png
+    /img_production/Button/darkButtonPressed.png
+    /img_production/Button/redButtonEnabled.png
+    /img_production/Button/redButtonPressed.png
+
+## qrc:///qml_production/assets/buttons/BackButton.qml   (1 asset refs)
+    /img_production/Icon/Popover/backArrowIcon.png
+
+## qrc:///qml_production/assets/buttons/Checkbox.qml   (2 asset refs)
+    /img_production/Button/checkBoxActive.png
+    /img_production/Button/checkBoxInActive.png
+
+## qrc:///qml_production/assets/buttons/CloseButton.qml   (1 asset refs)
+    /img_production/Icon/Popover/closeIcon.png
+
+## qrc:///qml_production/assets/buttons/FavButton.qml   (3 asset refs)
+    /img_production/Icon/favoriteActiveIcon.png
+    /img_production/Icon/favoriteInactiveIcon.png
+    /img_production/a_JPN_img_production/Icon/quickFavoriteIcon.png
+
+## qrc:///qml_production/assets/buttons/GridMenuButton.qml   (3 asset refs)
+    /img_production/Button/boxButtonEnabled.png
+    /img_production/Button/buttonMainDelete.png
+    /img_production/Button/buttonMainPressed.png
+
+## qrc:///qml_production/assets/buttons/HomeButton.qml   (2 asset refs)
+    /img_production/StatusBar/homeBtnEnabled.png
+    /img_production/StatusBar/homeIconEnabled.png
+
+## qrc:///qml_production/assets/buttons/JDGridMenuButton.qml   (3 asset refs)
+    /img_production/Button/boxButtonEnabled.png
+    /img_production/Button/buttonMainDelete.png
+    /img_production/Button/buttonMainPressed.png
+
+## qrc:///qml_production/assets/buttons/ListTopButton.qml   (2 asset refs)
+    /img_production/List/grayListButtonEnabled.png
+    /img_production/List/grayListButtonPressed.png
+
+## qrc:///qml_production/assets/buttons/LocationButton.qml   (2 asset refs)
+    /img_production/Button/locationButton.png
+    /img_production/Button/locationButtonPressed.png
+
+## qrc:///qml_production/assets/buttons/NextPageButton.qml   (2 asset refs)
+    /img_production/Button/pageBtnEnabled.png
+    /img_production/Button/pageBtnPressed.png
+
+## qrc:///qml_production/assets/buttons/RadialButton.qml   (2 asset refs)
+    /img_production/Button/radioButtonActive.png
+    /img_production/Button/radioButtonInActive.png
+
+## qrc:///qml_production/assets/buttons/RoundedButton.qml   (3 asset refs)
+    /img_production/Button/roundedButton.png
+    /img_production/Button/roundedButtonPressed.png
+    /img_production/Button/roundedButtonSelected.png
+
+## qrc:///qml_production/assets/buttons/SaveButton.qml   (1 asset refs)
+    /img_production/Icon/Popover/checkIcon.png
+
+## qrc:///qml_production/assets/buttons/SpellerJpKey.qml   (4 asset refs)
+    /img_production/Button/spellerKeyDisbaled.png
+    /img_production/Button/spellerKeyEnabled.png
+    /img_production/Button/spellerKeyPressed.png
+    /img_production/Button/spellerSpecialEnabled.png
+
+## qrc:///qml_production/assets/buttons/SpellerJpSpecialKey.qml   (2 asset refs)
+    /img_production/Button/spellerSpecialEnabled.png
+    /img_production/Button/spellerSpecialPressed.png
+
+## qrc:///qml_production/assets/buttons/SpellerKey.qml   (5 asset refs)
+    /img_production/Button/spellerKeyDisbaled.png
+    /img_production/Button/spellerKeyEnabled.png
+    /img_production/Button/spellerKeyPressed.png
+    /img_production/Button/spellerSpecialEnabled.png
+    /img_production/Button/spellerSpecialPressed.png
+
+## qrc:///qml_production/assets/listcomponents/DeviceConnectedButton.qml   (1 asset refs)
+    file:///fs/core/hmi/img_production/Icon/additionalInfoIcon.png
+
+## qrc:///qml_production/assets/listcomponents/LeftLabelRightFavButton.qml   (2 asset refs)
+    /img_production/Icon/favoriteActiveIcon.png
+    /img_production/Icon/favoriteInactiveIcon.png
+
+## qrc:///qml_production/assets/listcomponents/NavJPLaneListForTurn.qml   (1 asset refs)
+    /img_production/a_JPN_img_production/Button/LaneGuidanceBg/laneBackground_Blue.png
+
+## qrc:///qml_production/assets/listcomponents/NavSearchItemButton_JP.qml   (1 asset refs)
+    /img_production/a_JPN_img_production/Icon/blue_circle.png
+
+## qrc:///qml_production/assets/listcomponents/NavTurnListEditButton.qml   (1 asset refs)
+    /img_production/Icon/ListItem/deleteIcon.png
+
+## qrc:///qml_production/assets/listcomponents/OneLabelOneCheckboxRightIconButton.qml   (2 asset refs)
+    /img_production/Icon/favoriteActiveIcon.png
+    /img_production/Icon/favoriteInactiveIcon.png
+
+## qrc:///qml_production/assets/listcomponents/OneLabelRightIconButton.qml   (1 asset refs)
+    file:///fs/core/hmi/img_production/Icon/additionalInfoIcon.png
+
+## qrc:///qml_production/assets/listcomponents/OneLabelRightIconGradientButton.qml   (1 asset refs)
+    /img_production/Button/fastGradient.png
+
+## qrc:///qml_production/assets/listcomponents/PhoneFavAddressListButton.qml   (2 asset refs)
+    /img_production/Icon/ListItem/poiIcon.png
+    /img_production/Icon/additionalInfoIcon.png
+
+## qrc:///qml_production/assets/listcomponents/PhoneFavListButton.qml   (2 asset refs)
+    /img_production/Icon/ListItem/textMessageIcon.png
+    /img_production/Icon/favoriteActiveBigIcon.png
+
+## qrc:///qml_production/assets/listcomponents/TwoLabelsBlueRightOneCancelButton.qml   (1 asset refs)
+    /img_production/Icon/Nav/Menu/ic_round_cancel_grey.png
+
+## qrc:///qml_production/assets/listcomponents/TwoLabelsBlueRightOneIconButton.qml   (1 asset refs)
+    file:///fs/core/hmi/img_production/Icon/additionalInfoIcon.png
+
+## qrc:///qml_production/assets/widgets/BatteryStatus/BatteryStatus.qml   (6 asset refs)
+    /img_production/StatusBar/chargeFill_100.png
+    /img_production/StatusBar/chargeFill_20.png
+    /img_production/StatusBar/chargeFill_40.png
+    /img_production/StatusBar/chargeFill_60.png
+    /img_production/StatusBar/chargeFill_80.png
+    /img_production/StatusBar/chargeIndicatorBody.png
+
+## qrc:///qml_production/assets/widgets/BatteryStatus/BatteryStatusMetadata.qml   (6 asset refs)
+    /img_production/MetaData/PhoneMetaData/batteryBody.png
+    /img_production/MetaData/PhoneMetaData/chargeFill_100.png
+    /img_production/MetaData/PhoneMetaData/chargeFill_20.png
+    /img_production/MetaData/PhoneMetaData/chargeFill_40.png
+    /img_production/MetaData/PhoneMetaData/chargeFill_60.png
+    /img_production/MetaData/PhoneMetaData/chargeFill_80.png
+
+## qrc:///qml_production/assets/widgets/Branding/HarmanLogo.qml   (1 asset refs)
+    /img_production/Icon/harman_cc_logo.png
+
+## qrc:///qml_production/assets/widgets/ButtonBar/BottomButtonBar.qml   (1 asset refs)
+    /img_production/BottomButtonBar/bottomButtonBarBG.png
+
+## qrc:///qml_production/assets/widgets/ButtonBar/BottomButtonBarButton.qml   (1 asset refs)
+    /img_production/BottomButtonBar/horizontalGloss.png
+
+## qrc:///qml_production/assets/widgets/ButtonBar/BottomButtonBarWithPages.qml   (1 asset refs)
+    /img_production/BottomButtonBar/bottomButtonBarBG.png
+
+## qrc:///qml_production/assets/widgets/ButtonBar/LeftButtonBar.qml   (6 asset refs)
+    /img_production/Button/pageDownEnabled.png
+    /img_production/Button/pageDownPressed.png
+    /img_production/Button/pageUpEnabled.png
+    /img_production/Button/pageUpPressed.png
+    /img_production/LeftButtonBar/left_button_bar.png
+    /img_production/LeftButtonBar/trim.png
+
+## qrc:///qml_production/assets/widgets/ButtonBar/LeftButtonBarButton.qml   (1 asset refs)
+    /img_production/LeftButtonBar/GoldenFile/leftButtonEnabled.png
+
+## qrc:///qml_production/assets/widgets/ButtonBar/RightButtonBar.qml   (1 asset refs)
+    /img_production/Icon/LeftButtonBar/Media/cdIcon.png
+
+## qrc:///qml_production/assets/widgets/CarInfo/FuelConsumptionIndicator.qml   (1 asset refs)
+    /img_production/Icon/CarInfo/DisplayStatus/fuelEco_icon.png
+
+## qrc:///qml_production/assets/widgets/DTV/TvBrightnessWidget.qml   (5 asset refs)
+    /img_production/aa_dtv/brightness_contrasts_btn_v2.png
+    /img_production/aa_dtv/minus_grey.png
+    /img_production/aa_dtv/minus_white.png
+    /img_production/aa_dtv/plus_grey.png
+    /img_production/aa_dtv/plus_white.png
+
+## qrc:///qml_production/assets/widgets/DTV/TvChannelTune.qml   (3 asset refs)
+    /img_production/Button/spellerKeyEnabled.png
+    /img_production/Icon/Nav/zoomInIcon.png
+    /img_production/Icon/Nav/zoomOutIcon.png
+
+## qrc:///qml_production/assets/widgets/DTV/TvInformationBar.qml   (1 asset refs)
+    /img_production/Icon/appleCarplay.png
+
+## qrc:///qml_production/assets/widgets/ExitList/ExitList.qml   (4 asset refs)
+    /img_production/Background/Nav/extended_tab_exit.png
+    /img_production/Icon/Nav/foodIcon.png
+    /img_production/Icon/Nav/fuelIconBlack.png
+    /img_production/Icon/Nav/restIcon.png
+
+## qrc:///qml_production/assets/widgets/ExitList/HighwayMonitor.qml   (2 asset refs)
+    /img_production/a_JPN_img_production/Button/hw_down_button.png
+    /img_production/a_JPN_img_production/Button/hw_up.png
+
+## qrc:///qml_production/assets/widgets/GuidanceSubWindow/GuidanceSubWindow.qml   (11 asset refs)
+    /img_production/Animations/ProgressBar/CarIcon.png
+    /img_production/a_JPN_img_production/Animations/ProgressBar/ScaleIcon.png
+    /img_production/a_JPN_img_production/Button/enabled_tab.png
+    /img_production/a_JPN_img_production/Button/highway_monitor_icon.png
+    /img_production/a_JPN_img_production/Button/junction_view_icon.png
+    /img_production/a_JPN_img_production/Button/narrowin.png
+    /img_production/a_JPN_img_production/Button/narrowout.png
+    /img_production/a_JPN_img_production/Button/pressed_tab.png
+    /img_production/a_JPN_img_production/Button/route_monitor_icon.png
+    /img_production/a_JPN_img_production/Button/slide.png
+    /img_production/a_JPN_img_production/Button/vics_icons.png
+
+## qrc:///qml_production/assets/widgets/LaneGuidance/LaneGuidanceList.qml   (2 asset refs)
+    /img_production/Icon/Nav/LaneGuidance/GoldenFile/laneGuidanceBackground.png
+    /img_production/a_JPN_img_production/Button/LaneGuidanceBg/turnByTurnBackground_Blue.png
+
+## qrc:///qml_production/assets/widgets/Metadata/MediaMetadata.qml   (1 asset refs)
+    /img_production/MetaData/MediaMetaData/defaultAlbumArt.png
+
+## qrc:///qml_production/assets/widgets/Nav/NavCurrentStreet.qml   (1 asset refs)
+    /img_production/a_JPN_img_production/Icon/RoadNumberIcon/metro_highway_toll_ic.png
+
+## qrc:///qml_production/assets/widgets/Nav/NavLeftBar.qml   (15 asset refs)
+    /img_production/Background/Nav/audioSelectedRF.png
+    /img_production/Background/Nav/exitInfoPressedRF.png
+    /img_production/Background/Nav/leftFlyout.png
+    /img_production/Background/Nav/rightFlyout.png
+    /img_production/Background/Nav/zoomInPressed.png
+    /img_production/Background/Nav/zoomOutPressed.png
+    /img_production/Icon/Nav/zoomInIconBlack.png
+    /img_production/Icon/Nav/zoomOutIconBlack.png
+    /img_production/Icon/Nav/zoomScale.png
+    /img_production/a_JPN_img_production/Button/detour.png
+    /img_production/a_JPN_img_production/Button/highwaymode.png
+    /img_production/a_JPN_img_production/Button/road_switcher_ic.png
+    /img_production/a_JPN_img_production/Button/zoomScale.png
+    /img_production/a_JPN_img_production/Button/zoom_in_ic.png
+    /img_production/a_JPN_img_production/Button/zoom_out_ic.png
+
+## qrc:///qml_production/assets/widgets/Nav/NavMenuSearchList.qml   (1 asset refs)
+    /img_production/Icon/Nav/Menu/cancelRouteIcon.png
+
+## qrc:///qml_production/assets/widgets/Nav/NavNextTurn.qml   (1 asset refs)
+    /img_production/Icon/Nav/LaneGuidance/GoldenFile/turnByTurnBackground.png
+
+## qrc:///qml_production/assets/widgets/Nav/NavNextTurnJP.qml   (1 asset refs)
+    /img_production/a_JPN_img_production/Button/LaneGuidanceBg/turnByTurnBackground_Blue.png
+
+## qrc:///qml_production/assets/widgets/Nav/NavNextTurnStreet.qml   (2 asset refs)
+    /img_production/Icon/Nav/LaneGuidance/GoldenFile/currentStreetBackground.png
+    /img_production/a_JPN_img_production/Button/LaneGuidanceBg/currentStreetBackground_Blue.png
+
+## qrc:///qml_production/assets/widgets/Nav/NavRightBar.qml   (22 asset refs)
+    /img_production/Background/Nav/audioPressedRF.png
+    /img_production/Background/Nav/audioSelectedRF.png
+    /img_production/Background/Nav/exitInfoPressedRF.png
+    /img_production/Background/Nav/exitInfoSelectedRF.png
+    /img_production/Background/Nav/leftFlyout.png
+    /img_production/Background/Nav/rightFlyout.png
+    /img_production/Background/Nav/trafficPressedRF.png
+    /img_production/Background/Nav/trafficSelectedRF.png
+    /img_production/Background/Nav/zoomInPressed.png
+    /img_production/Icon/Nav/audioIconBlack.png
+    /img_production/Icon/Nav/audioMutedIcon.png
+    /img_production/Icon/Nav/fuelIconBlack.png
+    /img_production/Icon/Nav/fuelIconWhite.png
+    /img_production/Icon/Nav/trafficIconBlack.png
+    /img_production/Icon/Nav/trafficIconOn.png
+    /img_production/a_JPN_img_production/Button/audioIconBlack.png
+    /img_production/a_JPN_img_production/Button/audioMutedIconBlack.png
+    /img_production/a_JPN_img_production/Button/close_side_menu.png
+    /img_production/a_JPN_img_production/Button/menu_bottom_selected.png
+    /img_production/a_JPN_img_production/Button/menu_top_selected.png
+    /img_production/a_JPN_img_production/Button/poi_black_ic.png
+    /img_production/a_JPN_img_production/Button/traffic_ic.png
+
+## qrc:///qml_production/assets/widgets/Nav/Vics.qml   (4 asset refs)
+    /img_production/Icon/BottomButtonBar/Media/playIconEnabled.png
+    /img_production/Icon/BottomButtonBar/Media/seekBackIconEnabled.png
+    /img_production/Icon/BottomButtonBar/Media/seekForwardIconEnabled.png
+    /img_production/Icon/Speller/backArrowIconTrimmed.png
+
+## qrc:///qml_production/assets/widgets/PageIndicatorWidget/CurrentPageIndicator.qml   (2 asset refs)
+    /img_production/Icon/BottomButtonBar/Radio/pageIndicatorEnabled.png
+    /img_production/Icon/BottomButtonBar/Radio/pageIndicatorSelected.png
+
+## qrc:///qml_production/assets/widgets/PageIndicatorWidget/PageIndicatorWidget.qml   (2 asset refs)
+    /img_production/Icon/activePageIndicator.png
+    /img_production/Icon/previousPageIndicator.png
+
+## qrc:///qml_production/assets/widgets/Picker/HorizontalNumberPicker.qml   (4 asset refs)
+    /img_production/Button/ic_blue_minus.png
+    /img_production/Button/ic_blue_plus.png
+    /img_production/Button/ic_grey_minus.png
+    /img_production/Button/ic_grey_plus.png
+
+## qrc:///qml_production/assets/widgets/Picker/NumberPicker.qml   (2 asset refs)
+    /img_production/Background/Popover/frontBtnPressed.png
+    /img_production/Background/Popover/rearBtnPressed.png
+
+## qrc:///qml_production/assets/widgets/Separator/VerticalSeparator.qml   (1 asset refs)
+    /img_production/Separator/separator.png
+
+## qrc:///qml_production/assets/widgets/SignalStatus/EtcSignalStatus.qml   (2 asset refs)
+    /img_production/a_JPN_img_production/Icon/etc_logo.png
+    /img_production/a_JPN_img_production/Icon/etc_logo_off.png
+
+## qrc:///qml_production/assets/widgets/SignalStatus/SignalStatus.qml   (12 asset refs)
+    /img_production/MetaData/PhoneMetaData/noSignal.png
+    /img_production/MetaData/PhoneMetaData/signalStepFive.png
+    /img_production/MetaData/PhoneMetaData/signalStepFour.png
+    /img_production/MetaData/PhoneMetaData/signalStepOne.png
+    /img_production/MetaData/PhoneMetaData/signalStepThree.png
+    /img_production/MetaData/PhoneMetaData/signalStepTwo.png
+    /img_production/StatusBar/noSignal.png
+    /img_production/StatusBar/signalStepFive.png
+    /img_production/StatusBar/signalStepFour.png
+    /img_production/StatusBar/signalStepOne.png
+    /img_production/StatusBar/signalStepThree.png
+    /img_production/StatusBar/signalStepTwo.png
+
+## qrc:///qml_production/assets/widgets/SignalStatus/WifiSignalStatus.qml   (5 asset refs)
+    /img_production/StatusBar/noSignal.png
+    /img_production/StatusBar/wifi_100.png
+    /img_production/StatusBar/wifi_25.png
+    /img_production/StatusBar/wifi_50.png
+    /img_production/StatusBar/wifi_75.png
+
+## qrc:///qml_production/assets/widgets/Slider/ChoiceSelectSlider.qml   (5 asset refs)
+    /img_production/Slider/HorizontalSlider/horizontalSliderFill.png
+    /img_production/Slider/HorizontalSlider/settingSliderBackground.png
+    /img_production/Slider/HorizontalSlider/settingSliderSelected.png
+    /img_production/Slider/HorizontalSlider/settingSliderTic.png
+    /img_production/Slider/HorizontalSlider/settingSliderTicBase.png
+
+## qrc:///qml_production/assets/widgets/Slider/HorizontalSlider.qml   (2 asset refs)
+    /img_production/Slider/HorizontalSlider/horizontalSliderBackground.png
+    /img_production/Slider/HorizontalSlider/horizontalSliderFill.png
+
+## qrc:///qml_production/assets/widgets/Slider/ScrollBar.qml   (6 asset refs)
+    /img_production/Scrollbar/GoldenFile/pageDownEnabled.png
+    /img_production/Scrollbar/GoldenFile/pageUpEnabled.png
+    /img_production/Scrollbar/GoldenFile/scrollbarBackdrop.png
+    /img_production/Scrollbar/GoldenFile/scrollbarGripper.png
+    /img_production/Scrollbar/scrollbarTrack.png
+    /img_production/Scrollbar/scrollbarTrack_jd.png
+
+## qrc:///qml_production/assets/widgets/Slider/ToggleSlider.qml   (3 asset refs)
+    /img_production/Slider/Toggle/toggleFrame.png
+    /img_production/Slider/Toggle/toggleOffColor.png
+    /img_production/Slider/Toggle/toggleOnColor.png
+
+## qrc:///qml_production/assets/widgets/Slider/VerticalSlider.qml   (1 asset refs)
+    /img_production/Slider/VerticleSlider/verticalTick.png
+
+## qrc:///qml_production/assets/widgets/Telematics/TelematicsScreen.qml   (1 asset refs)
+    /img_production/Background/telematics_my_subaru_background.png
+
+## qrc:///qml_production/assets/widgets/Telematics/fotaScreen.qml   (1 asset refs)
+    /img_production/Background/starlink_logo_white.png
+
+## qrc:///qml_production/assets/widgets/TireStatus/TireStatus.qml   (2 asset refs)
+    /img_production/Icon/CarInfo/confirmationIcon.png
+    /img_production/Icon/CarInfo/warningIcon.png
+
+## qrc:///qml_production/assets/widgets/Tooltip/ProgressBarTooltip.qml   (1 asset refs)
+    /img_production/Slider/HorizontalSlider/tool_tip.png
+
+## qrc:///qml_production/assets/widgets/Tooltip/ScrollerTooltip.qml   (1 asset refs)
+    /img_production/Button/spellerButtonEnabled.png
+
+## qrc:///qml_production/assets/widgets/VolumeIndicator/VolumeIndicator.qml   (1 asset refs)
+    /img_production/Background/VolumeControl/volumeControlBackground.png
+
+## qrc:///qml_production/layouts/Apps/Aha/AhaMain.qml   (2 asset refs)
+    /img_production/Icon/content.png
+    /img_production/MetaData/MediaMetaData/station_metadata.png
+
+## qrc:///qml_production/layouts/Apps/Pandora/PandoraMain.qml   (5 asset refs)
+    /img_production/Icon/LeftButtonBar/Media/albumsIcon.png
+    /img_production/Icon/LeftButtonBar/Media/artistIcon.png
+    /img_production/Icon/LeftButtonBar/Media/songsIcon.png
+    /img_production/Icon/RightButtonBar/station_list.png
+    /img_production/MetaData/MediaMetaData/station_metadata.png
+
+## qrc:///qml_production/layouts/SplitMap.qml   (3 asset refs)
+    /img_production/Icon/Nav/poi_red.png
+    /img_production/a_JPN_img_production/Button/ic_emergency_round.png
+    /img_production/a_JPN_img_production/Button/indicator_grey.png
+
+## qrc:///qml_production/layouts/btconn/ChangeDeviceListPopover.qml   (1 asset refs)
+    /img_production/Icon/Nav/zoomInIcon.png
+
+## qrc:///qml_production/layouts/btconn/PhoneBook.qml   (2 asset refs)
+    /img_production/Icon/goIcon.png
+    /img_production/Icon/goIcon_grey.png
+
+## qrc:///qml_production/layouts/carinfo/CarInfoMaintenance.qml   (4 asset refs)
+    /img_production/Icon/CarInfo/deleteEventIcon.png
+    /img_production/Icon/ListItem/addEventIcon.png
+    /img_production/Icon/ListItem/receiverIcon.png
+    /img_production/Icon/mapAudioSourceIcon.png
+
+## qrc:///qml_production/layouts/carinfo/ReviewPopover.qml   (1 asset refs)
+    /img_production/Icon/ListItem/engineOilIcon.png
+
+## qrc:///qml_production/layouts/carinfo/VehicleInclinationDisplay.qml   (3 asset refs)
+    /img_production/Icon/CarInfo/Inclination/brackets_vehicle.png
+    /img_production/Icon/CarInfo/Inclination/target_vehicle.png
+    /img_production/Icon/CarInfo/Inclination/vehicle_outline.png
+
+## qrc:///qml_production/layouts/carinfo/XModeDisplay.qml   (1 asset refs)
+    /img_production/Icon/CarInfo/XMode/x_mode_turntable.png
+
+## qrc:///qml_production/layouts/carinfo/XModeStatusBar.qml   (2 asset refs)
+    /img_production/Icon/CarInfo/vehicle_icon_hill.png
+    /img_production/Icon/CarInfo/vehicle_icon_vdc.png
+
+## qrc:///qml_production/layouts/diagnostics/DTV.qml   (3 asset refs)
+    /img_production/Icon/FactorySettings/downIcon.png
+    /img_production/Icon/FactorySettings/upIcon.png
+    /img_production/Icon/Popover/backArrowIcon.png
+
+## qrc:///qml_production/layouts/diagnostics/FactorySettingsAudio.qml   (4 asset refs)
+    /img_production/Icon/FactorySettings/downArrowIcon.png
+    /img_production/Icon/FactorySettings/downIcon.png
+    /img_production/Icon/FactorySettings/upArrowIcon.png
+    /img_production/Icon/FactorySettings/upIcon.png
+
+## qrc:///qml_production/layouts/diagnostics/FunctionDAB.qml   (2 asset refs)
+    /img_production/Icon/FactorySettings/downIcon.png
+    /img_production/Icon/FactorySettings/upIcon.png
+
+## qrc:///qml_production/layouts/diagnostics/GpsDateSetting.qml   (1 asset refs)
+    /img_production/Icon/goIcon.png
+
+## qrc:///qml_production/layouts/diagnostics/TouchSwitchScreen.qml   (2 asset refs)
+    /img_production/Icon/FactorySettings/touchPoint.png
+    /img_production/Icon/faderTouchPoint.png
+
+## qrc:///qml_production/layouts/media/MediaBrowse.qml   (1 asset refs)
+    /img_production/Icon/Speller/searchIcon.png
+
+## qrc:///qml_production/layouts/media/MediaCategoryBrowse.qml   (1 asset refs)
+    /img_production/Icon/Popover/backArrowIcon.png
+
+## qrc:///qml_production/layouts/media/MediaOutput.qml   (1 asset refs)
+    /img_production/MetaData/MediaMetaData/gracenoteBrandLogo.png
+
+## qrc:///qml_production/layouts/nav/NavTurnList.qml   (13 asset refs)
+    /img_production/Button/TurnList/editBtn.png
+    /img_production/Button/TurnList/editBtnSelected.png
+    /img_production/Button/TurnList/iteneraryBtn.png
+    /img_production/Button/TurnList/iteneraryBtnSelected.png
+    /img_production/Button/TurnList/turnListBtn.png
+    /img_production/Button/TurnList/turnListBtnSelected.png
+    /img_production/Button/recenter.png
+    /img_production/Button/recenter_small.png
+    /img_production/Button/splitListTab.png
+    /img_production/Button/splitListTabPressed.png
+    /img_production/Icon/BottomButtonBar/Settings/generalSettingsIcon.png
+    /img_production/a_JPN_img_production/Icon/rm_arrow_down.png
+    /img_production/a_JPN_img_production/Icon/rm_arrow_up.png
+
+## qrc:///qml_production/layouts/nav/RouteAvoidOptionButton.qml   (4 asset refs)
+    /img_production/Button/TurnList/iteneraryBtnSelected.png
+    /img_production/Button/fastGradient.png
+    /img_production/Button/routeCalcYellowSelected.png
+    /img_production/a_JPN_img_production/Icon/route_arrow_up.png
+
+## qrc:///qml_production/layouts/nav/RouteCalculation.qml   (12 asset refs)
+    /img_production/Button/TurnList/iteneraryBtnSelected.png
+    /img_production/Button/roundedButtonSelected.png
+    /img_production/Button/routeCalcBlueSelected.png
+    /img_production/Button/routeCalcRedButton.png
+    /img_production/Button/routeCalcRedSelected.png
+    /img_production/Button/routeCalcYellowSelected.png
+    /img_production/Icon/BottomButtonBar/Settings/generalSettingsIcon.png
+    /img_production/Icon/Popover/backArrowIcon.png
+    /img_production/a_JPN_img_production/Button/narrowin.png
+    /img_production/a_JPN_img_production/Button/narrowout.png
+    /img_production/a_JPN_img_production/Button/slide.png
+    /img_production/a_JPN_img_production/Icon/route_arrow_up.png
+
+## qrc:///qml_production/layouts/nav/RouteCalculationButton.qml   (1 asset refs)
+    /img_production/Button/routeCalc.png
+
+## qrc:///qml_production/layouts/nav/RouteOptionButton.qml   (4 asset refs)
+    /img_production/Button/TurnList/iteneraryBtnSelected.png
+    /img_production/Button/fastGradient.png
+    /img_production/Button/routeCalcBlueSelected.png
+    /img_production/a_JPN_img_production/Icon/route_arrow_up.png
+
+## qrc:///qml_production/layouts/nav/Search.qml   (9 asset refs)
+    /img_production/Background/Nav/navPromptBackground.png
+    /img_production/Background/Nav/overlayElement.png
+    /img_production/Background/SplitPopover/splitPopover.png
+    /img_production/Icon/Nav/Menu/poiSearchIcon.png
+    /img_production/Icon/Nav/zoomInIcon.png
+    /img_production/Icon/Nav/zoomOutIcon.png
+    /img_production/Icon/RightButtonBar/holdIcon.png
+    /img_production/Icon/favoriteActiveIcon.png
+    /img_production/Icon/favoriteInactiveIcon.png
+
+## qrc:///qml_production/layouts/personalization/PersonalizationProgressBar.qml   (2 asset refs)
+    /img_production/Icon/blue_circle.png
+    /img_production/Icon/grey_circle.png
+
+## qrc:///qml_production/layouts/sample/HardkeyExample.qml   (6 asset refs)
+    /img_production/Icon/BottomButtonBar/Media/replayIcon.png
+    /img_production/Icon/CarInfo/engineIcon.png
+    /img_production/Icon/Nav/compass.png
+    /img_production/Icon/Popover/closeIcon.png
+    /img_production/Icon/Popover/minimizeIcon.png
+    /img_production/Icon/faderTouchPoint.png
+
+## qrc:///qml_production/layouts/sample/VoiceRecognitionSample.qml   (1 asset refs)
+    /img_production/Icon/vrInitPromptIcon.png
+
+## qrc:///qml_production/layouts/settings/SettingsPhone.qml   (1 asset refs)
+    /img_production/Icon/Nav/zoomInIcon.png
+
+## qrc:///qml_production/layouts/settings/SoftwareLicenses.qml   (1 asset refs)
+    /img_production/Icon/Popover/backArrowIcon.png
+
+## qrc:///qml_production/layouts/settings/WifiSettings.qml   (1 asset refs)
+    /img_production/Icon/Nav/zoomInIcon.png
+
+## qrc:///qml_production/layouts/system/Disclaimer.qml   (2 asset refs)
+    /img_production/Background/bg_dreamworks.png
+    /img_production/Icon/Disclaimer/alertIcon.png
+
+## qrc:///qml_production/layouts/tunersat/RadioAMFM.qml   (8 asset refs)
+    /img_production/Icon/LeftButtonBar/Media/artistIcon.png
+    /img_production/Icon/LeftButtonBar/Media/genreIcon.png
+    /img_production/Icon/LeftButtonBar/Media/songsIcon.png
+    /img_production/Icon/RightButtonBar/hdRadioIcon.png
+    /img_production/Icon/RightButtonBar/hd_logo_grey.png
+    /img_production/Icon/RightButtonBar/scanbIcon.png
+    /img_production/Icon/content.png
+    /img_production/MetaData/MediaMetaData/station_metadata.png
+
+## qrc:///qml_production/layouts/tunersat/RadioDabHome.qml   (9 asset refs)
+    /img_production/Icon/BottomButtonBar/Settings/generalSettingsIcon.png
+    /img_production/Icon/LeftButtonBar/Media/genreIcon.png
+    /img_production/Icon/LeftButtonBar/RadioTuner/dab_info_metadata_icon.png
+    /img_production/Icon/RightButtonBar/info_rt_button.png
+    /img_production/Icon/RightButtonBar/station_list.png
+    /img_production/Icon/content.png
+    /img_production/MetaData/MediaMetaData/fm_stream_icon.png
+    /img_production/MetaData/MediaMetaData/station_metadata.png
+    /img_production/MetaData/MediaMetaData/ta_icon.png
+
+## qrc:///qml_production/layouts/tunersat/RadioHomeAUS.qml   (10 asset refs)
+    /img_production/Icon/BottomButtonBar/Phone/keypadIcon.png
+    /img_production/Icon/BottomButtonBar/Settings/generalSettingsIcon.png
+    /img_production/Icon/LeftButtonBar/Media/genreIcon.png
+    /img_production/Icon/RightButtonBar/scanbIcon.png
+    /img_production/Icon/RightButtonBar/station_list.png
+    /img_production/Icon/content.png
+    /img_production/MetaData/MediaMetaData/af_icon.png
+    /img_production/MetaData/MediaMetaData/reg_icon.png
+    /img_production/MetaData/MediaMetaData/station_metadata.png
+    /img_production/MetaData/MediaMetaData/ta_icon.png
+
+## qrc:///qml_production/layouts/tunersat/RadioHomeCH.qml   (6 asset refs)
+    /img_production/Icon/BottomButtonBar/Phone/keypadIcon.png
+    /img_production/Icon/BottomButtonBar/Settings/generalSettingsIcon.png
+    /img_production/Icon/LeftButtonBar/Media/genreIcon.png
+    /img_production/Icon/RightButtonBar/station_list.png
+    /img_production/Icon/content.png
+    /img_production/MetaData/MediaMetaData/station_metadata.png
+
+## qrc:///qml_production/layouts/tunersat/RadioHomeEU.qml   (9 asset refs)
+    /img_production/Icon/BottomButtonBar/Phone/keypadIcon.png
+    /img_production/Icon/BottomButtonBar/Settings/generalSettingsIcon.png
+    /img_production/Icon/LeftButtonBar/Media/genreIcon.png
+    /img_production/Icon/RightButtonBar/station_list.png
+    /img_production/Icon/content.png
+    /img_production/MetaData/MediaMetaData/af_icon.png
+    /img_production/MetaData/MediaMetaData/reg_icon.png
+    /img_production/MetaData/MediaMetaData/station_metadata.png
+    /img_production/MetaData/MediaMetaData/ta_icon.png
+
+## qrc:///qml_production/layouts/tunersat/RadioHomeROW.qml   (3 asset refs)
+    /img_production/Icon/BottomButtonBar/Phone/keypadIcon.png
+    /img_production/Icon/RightButtonBar/station_list.png
+    /img_production/MetaData/MediaMetaData/station_metadata.png
+
+## qrc:///qml_production/layouts/tunersat/SatHomeScreen.qml   (9 asset refs)
+    /img_production/Button/twn_btn_active.png
+    /img_production/Button/twn_btn_enabled.png
+    /img_production/Icon/BottomButtonBar/Phone/keypadIcon.png
+    /img_production/Icon/LeftButtonBar/Media/artistIcon.png
+    /img_production/Icon/LeftButtonBar/Media/genreIcon.png
+    /img_production/Icon/LeftButtonBar/Media/songsIcon.png
+    /img_production/Icon/RightButtonBar/browseIcon.png
+    /img_production/Icon/RightButtonBar/scanbIcon.png
+    /img_production/MetaData/MediaMetaData/station_metadata.png
+
+## qrc:///qml_production/templates/generic/AudioOutput.qml   (2 asset refs)
+    /img_production/Button/sound_btn.png
+    /img_production/Button/sound_btn_pressed.png
+
+## qrc:///qml_production/templates/generic/EQSound.qml   (5 asset refs)
+    /img_production/Background/Popover/cabBackground.png
+    /img_production/Background/Popover/center_reset_target.png
+    /img_production/Background/Popover/faderSeat.png
+    /img_production/Icon/faderCenterPoint.png
+    /img_production/Icon/faderTouchPoint.png
+
+## qrc:///qml_production/templates/generic/Keypad.qml   (4 asset refs)
+    /img_production/Button/redButtonEnabled.png
+    /img_production/Button/redButtonPressed.png
+    /img_production/Icon/Phone/endCallIcon.png
+    /img_production/Slider/CursorSlider/cursorSlider.png
+
+## qrc:///qml_production/templates/generic/Nav.qml   (8 asset refs)
+    /img_production/Icon/Nav/LaneGuidance/laneGuidanceBackground.png
+    /img_production/Icon/Nav/PoweredByTT.png
+    /img_production/Icon/Nav/SpeedCams/averageSpeedIcon.png
+    /img_production/Icon/Nav/SpeedCams/safetyZoneIcon.png
+    /img_production/Icon/Nav/SpeedCams/speedCamIcon.png
+    /img_production/Icon/Nav/poi_red.png
+    /img_production/a_JPN_img_production/Button/ic_emergency_round.png
+    /img_production/a_JPN_img_production/Button/indicator_grey.png
+
+## qrc:///qml_production/templates/generic/NavAvoidSettings.qml   (3 asset refs)
+    /img_production/a_JPN_img_production/Button/blue_round_minus.png
+    /img_production/a_JPN_img_production/Button/blue_round_plus.png
+    /img_production/a_JPN_img_production/dayRouteColorBlue.png
+
+## qrc:///qml_production/templates/generic/NavPrompt.qml   (4 asset refs)
+    /img_production/Background/Nav/navPromptBackground.png
+    /img_production/Icon/Disclaimer/alertIcon.png
+    /img_production/Icon/Nav/Menu/searchIcon.png
+    /img_production/Icon/Nav/callIcon.png
+
+## qrc:///qml_production/templates/generic/NavSettingJP.qml   (2 asset refs)
+    /img_production/a_JPN_img_production/Button/blue_round_minus.png
+    /img_production/a_JPN_img_production/Button/blue_round_plus.png
+
+## qrc:///qml_production/templates/generic/PhoneMetaData.qml   (12 asset refs)
+    /img_production/Button/redButtonEnabled.png
+    /img_production/Button/redButtonPressed.png
+    /img_production/Icon/LeftButtonBar/Phone/holdIcon.png
+    /img_production/Icon/Phone/endCallIcon.png
+    /img_production/Icon/Phone/muteIcon.png
+    /img_production/Icon/Phone/redialIcon.png
+    /img_production/Icon/RightButtonBar/deviceIcon.png
+    /img_production/Icon/RightButtonBar/mergeIcon.png
+    /img_production/Icon/RightButtonBar/swapIcon.png
+    /img_production/Icon/RightButtonBar/transferIcon.png
+    /img_production/LeftButtonBar/left_button_bar.png
+    /img_production/MetaData/PhoneMetaData/activeCallIcon.png
+
+## qrc:///qml_production/templates/generic/Popover.qml   (2 asset refs)
+    /img_production/Background/Popover/GoldenFile/popover_bg.png
+    /img_production/Icon/Popover/backArrowIcon.png
+
+## qrc:///qml_production/templates/generic/PopoverDragListTemplate.qml   (1 asset refs)
+    /img_production/Icon/Nav/zoomInIcon.png
+
+## qrc:///qml_production/templates/generic/PopoverListBase.qml   (1 asset refs)
+    /img_production/LeftButtonBar/left_button_bar.png
+
+## qrc:///qml_production/templates/generic/PopoverListTemplate.qml   (1 asset refs)
+    /img_production/Icon/Nav/zoomInIcon.png
+
+## qrc:///qml_production/templates/generic/RoadSideAssistace.qml   (1 asset refs)
+    /img_production/Button/btn_dark_telematics.png
+
+## qrc:///qml_production/templates/generic/SpellerJP.qml   (14 asset refs)
+    /img_production/Button/locationButton.png
+    /img_production/Button/locationButtonPressed.png
+    /img_production/Button/spellerKeyDisbaled.png
+    /img_production/Button/spellerKeyEnabled.png
+    /img_production/Button/spellerKeyPressed.png
+    /img_production/Button/spellerSpecialEnabled.png
+    /img_production/Icon/Popover/closeIcon.png
+    /img_production/Icon/Speller/backArrowIconTrimmed.png
+    /img_production/Icon/Speller/ic_speller_triangle.png
+    /img_production/Slider/CursorSlider/cursorSlider.png
+    /img_production/a_JPN_img_production/Button/collapse_button.png
+    /img_production/a_JPN_img_production/Button/dropdown_button.png
+    /img_production/a_JPN_img_production/Button/inputDeletedEnabled.png
+    /img_production/a_JPN_img_production/Button/inputDeletedPressed.png
+
+## qrc:///qml_production/templates/generic/SpellerNA.qml   (13 asset refs)
+    /img_production/Button/deleteAllButtonEnabled.png
+    /img_production/Button/deleteAllButtonPressed.png
+    /img_production/Button/spellerDeleteEnabled.png
+    /img_production/Button/spellerDeletePressed.png
+    /img_production/Button/spellerKeyDisbaled.png
+    /img_production/Button/spellerKeyEnabled.png
+    /img_production/Button/spellerKeyPressed.png
+    /img_production/Button/spellerSpecialEnabled.png
+    /img_production/Button/spellerSpecialPressed.png
+    /img_production/Icon/Speller/backArrowIconTrimmed.png
+    /img_production/Icon/Speller/keyboardLayoutIcon.png
+    /img_production/Icon/Speller/shiftIcon.png
+    /img_production/Slider/CursorSlider/cursorSlider.png
+
+## qrc:///qml_production/templates/generic/SplitList.qml   (12 asset refs)
+    /img_production/Button/TurnList/editBtn.png
+    /img_production/Button/TurnList/editBtnSelected.png
+    /img_production/Button/deleteAllButtonEnabled.png
+    /img_production/Button/deleteAllButtonPressed.png
+    /img_production/Button/splitListTab.png
+    /img_production/Button/splitListTabPressed.png
+    /img_production/Icon/BottomButtonBar/Settings/generalSettingsIcon.png
+    /img_production/Icon/Popover/backArrowIcon.png
+    /img_production/a_JPN_img_production/Button/narrowin.png
+    /img_production/a_JPN_img_production/Button/narrowout.png
+    /img_production/a_JPN_img_production/Button/slide.png
+    /img_production/a_JPN_img_production/vicsSpeedLimit.png
+
+## qrc:///qml_production/templates/generic/TelematicsCallInProgress.qml   (2 asset refs)
+    /img_production/Background/telematics_my_subaru_background.png
+    /img_production/Button/btn_dark_telematics.png
+
+## qrc:///qml_production/templates/generic/TelematicsWarning.qml   (1 asset refs)
+    /img_production/Background/telematics_popover_background.png
+
+## qrc:///qml_production/templates/generic/VRListTemplate.qml   (3 asset refs)
+    /img_production/Button/btn_vr_help.png
+    /img_production/Button/fastGradient.png
+    /img_production/Icon/additionalInfoIcon.png
+
+## qrc:///qml_production/templates/specialized/AudioSource.qml   (2 asset refs)
+    /img_production/StatusBar/sourceBtnEnabled.png
+    /img_production/StatusBar/statusButtonPressed.png
+
+## qrc:///qml_production/templates/specialized/Lockout.qml   (3 asset refs)
+    /img_production/Button/redButtonEnabled.png
+    /img_production/Button/redButtonPressed.png
+    /img_production/Icon/micVRIcon.png
+
+## qrc:///qml_production/templates/specialized/StatisticsTemplate.qml   (6 asset refs)
+    /img_production/Icon/CarInfo/accelerationIcon.png
+    /img_production/Icon/CarInfo/averageSpeedIcon.png
+    /img_production/Icon/CarInfo/elapsedTimeIcon.png
+    /img_production/Icon/CarInfo/oilTempIcon.png
+    /img_production/Icon/LeftButtonBar/CarInfo/tripAandBIcon.png
+    /img_production/Icon/Nav/showFuelIcon.png
+
+## qrc:///qml_production/templates/specialized/StatusBar.qml   (5 asset refs)
+    /img_production/Icon/LeftButtonBar/Media/cdIcon.png
+    /img_production/StatusBar/bluetoothIcon.png
+    /img_production/StatusBar/caretIcon.png
+    /img_production/StatusBar/cd_status_ic.png
+    /img_production/StatusBar/statusBar_bg.png

@@ -10,3 +10,6 @@
 !/qml_extracted/
 !/unpack_imagefs.py
 !/scan_andromeda_qml.py
+!/scan_andromeda_strings.py
+!/qml2html.py
+!/qv4/

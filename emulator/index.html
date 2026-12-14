@@ -3,12 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Subaru Starlink 3rd Gen - UI Emulator</title>
+<title>Subaru Starlink - QML to HTML emulator</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div id="stage">
-  <div id="hud" data-theme="coast">
+
+<div id="dash">
+
+  <div id="screen-wrap"><div id="screen" data-theme="coast">
 
     <div id="statusbar">
       <div class="sb-left">
@@ -16,219 +18,50 @@
         <span id="sb-source-label">SIRIUSXM</span>
         <img class="sb-icon" src="../img_assets/ui_art/StatusBar/AudioSource/micIcon.png" alt="">
       </div>
-      <div class="sb-center"><span id="clock">12:00</span> <span id="sb-ampm">PM</span></div>
+      <div class="sb-center"><span id="clock">12:00</span><span id="sb-ampm">PM</span></div>
       <div class="sb-right">
         <img class="sb-icon" src="../img_assets/ui_art/StatusBar/bluetoothIcon.png" alt="">
-        <img class="sb-icon" id="sb-wifi" src="../img_assets/ui_art/StatusBar/wifi_75.png" alt="">
+        <img class="sb-icon" src="../img_assets/ui_art/StatusBar/wifi_75.png" alt="">
         <img class="sb-icon" id="sb-signal" src="../img_assets/ui_art/StatusBar/signalStepFive.png" alt="">
         <img class="sb-icon" src="../img_assets/ui_art/StatusBar/chargeIndicatorBody.png" alt="">
         <img class="sb-icon" id="sb-charge" src="../img_assets/ui_art/StatusBar/chargeFill_100.png" alt="">
-        <button id="volume-btn" class="sb-btn" title="Volume"><img src="../img_assets/ui_art/StatusBar/AudioSource/volumeIcon.png" alt=""></button>
-        <button id="home-btn" class="sb-btn" title="Home"><img src="../img_assets/ui_art/StatusBar/homeIconEnabled.png" alt=""></button>
-      </div>
-      <div id="volume-pop" class="volume-pop">
-        <div class="volume-row">
-          <input id="volume-range" type="range" min="0" max="100" value="70">
-          <span id="volume-value">70</span>
-        </div>
-        <img class="fader-seat" src="../img_assets/ui_art/Background/Popover/faderSeat.png" alt="">
+        <button id="vol-btn" class="sb-btn" title="Volume (Up/Down)"><img src="../img_assets/ui_art/StatusBar/AudioSource/volumeIcon.png" alt=""></button>
+        <button id="home-btn" class="sb-btn" title="HOME (H)"><img src="../img_assets/ui_art/StatusBar/homeIconEnabled.png" alt=""></button>
       </div>
     </div>
 
-    <main id="screens">
+    <main id="view"></main>
 
-      <section class="panel active" data-screen="home">
-        <div class="home-hero">
-          <img class="logo" src="../img_assets/ui_art/Background/starlink_logo_white.png" alt="Starlink">
-          <div class="hero-sub">Subaru Starlink &middot; 3rd generation &middot; extracted-asset emulator</div>
-        </div>
-        <div id="tiles" class="tiles"></div>
-        <div class="theme-row">
-          <span>Themes</span>
-          <div id="themes" class="theme-swatches"></div>
-        </div>
-      </section>
+    <footer id="appbar"></footer>
 
-      <section class="panel" data-screen="radio">
-        <div class="radio-wrap">
-          <div class="leftbar" id="radio-bar"></div>
-          <div class="radio-main">
-            <div class="np">
-              <img id="np-art" class="np-art" src="../img_assets/album_art/A0000V000.jpg" alt="">
-              <div class="np-info">
-                <div class="np-ch"><span id="np-channel">CH 001</span> &middot; SIRIUSXM</div>
-                <div class="np-title" id="np-title">Highway Chill</div>
-                <div class="np-artist" id="np-artist">Channel Art</div>
-                <div class="progress"><div id="np-fill" class="progress-fill"></div></div>
-                <div class="np-times"><span id="np-time">0:00</span><span id="np-live">LIVE</span></div>
-                <div class="transport">
-                  <button class="tbtn" data-act="shuffle" title="Shuffle"><img src="../img_assets/ui_art/Icon/BottomButtonBar/Media/shuffleIconEnabled.png" alt=""></button>
-                  <button class="tbtn" data-act="prev" title="Previous"><img src="../img_assets/ui_art/Icon/BottomButtonBar/Media/skipBackIcon.png" alt=""></button>
-                  <button class="tbtn big" data-act="play" id="play-btn" title="Play"><img id="play-icon" src="../img_assets/ui_art/Icon/BottomButtonBar/Media/playIconEnabled.png" alt=""></button>
-                  <button class="tbtn" data-act="next" title="Next"><img src="../img_assets/ui_art/Icon/BottomButtonBar/Media/skipForwardIcon.png" alt=""></button>
-                  <button class="tbtn" data-act="repeat" title="Repeat"><img src="../img_assets/ui_art/Icon/BottomButtonBar/Media/repeatIconEnabled.png" alt=""></button>
-                </div>
-              </div>
-            </div>
-            <div class="chan-head">
-              <button class="pager" data-act="pageprev"><img src="../img_assets/ui_art/Icon/BottomButtonBar/Media/pageLeftIcon.png" alt=""></button>
-              <span>CHANNELS</span>
-              <button class="pager" data-act="pagenext"><img src="../img_assets/ui_art/Icon/BottomButtonBar/Media/pageRightIcon.png" alt=""></button>
-            </div>
-            <div id="chan-list" class="chan-list"></div>
-          </div>
-        </div>
-      </section>
+    <div id="osd" class="osd">
+      <div class="osd-label">VOLUME</div>
+      <div class="osd-track"><div id="osd-fill" class="osd-fill"></div></div>
+      <div class="osd-value" id="osd-value">14</div>
+    </div>
 
-      <section class="panel" data-screen="media">
-        <div class="media-wrap2">
-          <div class="leftbar" id="media-bar"></div>
-          <div class="browse" id="browse-list"></div>
-        </div>
-      </section>
+  </div></div>
 
-      <section class="panel" data-screen="nav">
-        <div class="nav-banner">
-          <img id="nav-turn" class="nav-turn" src="../img_assets/ui_art/Icon/Nav/TurnByTurn/rightTurn.png" alt="">
-          <div class="nav-dist"><b id="nav-dist">400</b><span id="nav-unit">ft</span></div>
-          <div class="nav-street"><b id="nav-street">Main St</b><span id="nav-sub">then turn right</span></div>
-          <img class="nav-speed" id="nav-speed" src="../img_assets/ui_art/Icon/Nav/speedLimitIcon.png" alt="">
-        </div>
-        <div class="nav-map" id="nav-map">
-          <div class="map-grid"></div>
-          <svg class="roads" viewBox="0 0 800 260" preserveAspectRatio="none">
-            <path class="road major" d="M-20 200 L240 200 L300 140 L780 140"/>
-            <path class="road" d="M120 -20 L120 260"/>
-            <path class="road" d="M520 -20 L520 150"/>
-            <path class="road minor" d="M-20 60 L180 60 L240 100 L620 100"/>
-            <path class="route" d="M400 280 L400 200 L240 200 L300 140 L400 140"/>
-          </svg>
-          <img id="nav-car" class="nav-car" src="../img_assets/ui_art/Animations/Telematics/car1.png" alt="">
-          <div class="nav-compass">
-            <img class="compass-rose" src="../img_assets/ui_art/Icon/Nav/compass.png" alt="">
-            <img id="needle" class="compass-needle" src="../img_assets/ui_art/Icon/Nav/compassNeedle.png" alt="">
-          </div>
-          <div class="nav-zoom">
-            <button data-nav="zoomin" title="Zoom in"><img src="../img_assets/ui_art/Icon/Nav/zoomInIcon.png" alt=""></button>
-            <button data-nav="zoomout" title="Zoom out"><img src="../img_assets/ui_art/Icon/Nav/zoomOutIcon.png" alt=""></button>
-          </div>
-          <button class="nav-where" data-nav="where">Where Am I</button>
-          <div id="nav-lanes" class="nav-lanes"></div>
-          <img class="nav-brand" src="../img_assets/ui_art/Icon/Nav/tom_tom_logo.png" alt="">
-        </div>
-      </section>
-
-      <section class="panel" data-screen="carinfo">
-        <div class="ci-top">
-          <div class="ci-xmode">
-            <img src="../img_assets/ui_art/Icon/CarInfo/XMode/x_mode_turntable.png" alt="">
-            <div>
-              <div class="ci-xmode-title">X-MODE</div>
-              <div class="ci-xmode-sub" id="xmode-sub">Standby</div>
-            </div>
-            <button class="ci-toggle" data-xmode="toggle">Toggle</button>
-          </div>
-          <div class="ci-tyres">
-            <div class="tyre"><span>FL</span><b id="psi-fl">33</b></div>
-            <div class="tyre"><span>FR</span><b id="psi-fr">33</b></div>
-            <div class="tyre"><span>RL</span><b id="psi-rl">32</b></div>
-            <div class="tyre"><span>RR</span><b id="psi-rr">32</b></div>
-          </div>
-        </div>
-        <div id="ci-items" class="ci-items"></div>
-        <div class="ci-trip">
-          <div><span>Trip A</span><b>148.2 mi</b></div>
-          <div><span>Avg speed</span><b>41 mph</b></div>
-          <div><span>Elapsed</span><b>3:37</b></div>
-          <div><span>Economy</span><b>27.4 mpg</b></div>
-        </div>
-      </section>
-
-      <section class="panel" data-screen="weather">
-        <div class="wx-now">
-          <img id="wx-icon" src="../img_assets/ui_art/Icon/TravelLink/Weather/cloudy.png" alt="">
-          <div>
-            <div class="wx-temp"><b id="wx-temp">41</b>&deg;</div>
-            <div class="wx-desc" id="wx-desc">Mostly cloudy &middot; Detroit, MI</div>
-          </div>
-        </div>
-        <div id="wx-days" class="wx-days"></div>
-        <div id="wx-icons" class="wx-icons"></div>
-      </section>
-
-      <section class="panel" data-screen="rvc">
-        <div class="rvc-feed">
-          <div class="rvc-scene"></div>
-          <img class="rvc-overlay" id="rvc-marking" src="../img_assets/HR3_4D_high_road_marking.bmp" alt="">
-          <img class="rvc-overlay" id="rvc-rcta-l" src="../img_assets/rcta_l_active.bmp" alt="">
-          <img class="rvc-overlay" id="rvc-rcta-r" src="../img_assets/rcta_r_inactive.bmp" alt="">
-          <img class="rvc-overlay" id="rvc-raeb" src="../img_assets/raeb_off.bmp" alt="">
-          <img class="rvc-overlay" id="rvc-sonar" src="../img_assets/sonar_on.bmp" alt="">
-          <div class="rvc-warn">Check Surroundings</div>
-          <div class="rvc-controls">
-            <button data-rvc="marking">Guides</button>
-            <button data-rvc="rcta">RCTA</button>
-            <button data-rvc="raeb">RAEB</button>
-            <button data-rvc="sonar">Sonar</button>
-          </div>
-        </div>
-      </section>
-
-      <section class="panel" data-screen="phone">
-        <div class="phone-wrap">
-          <div class="phone-screen">
-            <div class="phone-status" id="phone-status">Handsfree &middot; not connected</div>
-            <div class="keypad" id="keypad"></div>
-            <div class="phone-call">
-              <span id="phone-number">&nbsp;</span>
-              <button id="phone-call-btn">Call</button>
-            </div>
-          </div>
-          <div class="phone-lists" id="phone-lists"></div>
-        </div>
-      </section>
-
-      <section class="panel" data-screen="diag">
-        <div class="set-cols">
-          <div class="set-col">
-            <h4>FactorySettingsAudio.qml &mdash; speaker test</h4>
-            <div class="speakers" id="speakers"></div>
-            <h4>Voice prompts</h4>
-            <div class="prompts" id="prompts"></div>
-          </div>
-          <div class="set-col">
-            <h4>TestPattern.qml &mdash; display test</h4>
-            <div class="set-btns">
-              <button data-set="patterns">Test patterns</button>
-              <button data-set="font">Font specimen</button>
-            </div>
-            <div id="patterns" class="patterns on">
-              <img src="../img_assets/ui_art/TestPatterns/test_pattern_colorBar.png" alt="">
-              <img src="../img_assets/ui_art/TestPatterns/test_pattern_greyBar.png" alt="">
-              <img src="../img_assets/ui_art/TestPatterns/test_pattern_white.png" alt="">
-            </div>
-            <div id="font-spec" class="font-spec">
-              <div class="fs-big">Aa</div>
-              <div>SUBARU UI Regular &middot; 0123456789</div>
-              <div class="fs-bold">SUBARU UI Bold</div>
-              <div class="fs-light">SUBARU UI Light</div>
-            </div>
-            <h4>EngineeringSystemVersion.qml</h4>
-            <div class="sysinfo">
-              QNX 6.6 &middot; Qt 5 &middot; artwork from <code>hmi1.ifs</code> / <code>sys1.ifs</code>
-            </div>
-          </div>
-        </div>
-      </section>
-
-    </main>
-
-    <div id="qml-badge" class="qml-badge"></div>
-
-    <footer id="bottombar"></footer>
+  <div id="hardkeys">
+    <button class="hk" data-key="home">HOME<span>H</span></button>
+    <button class="hk" data-key="back">BACK<span>B</span></button>
+    <button class="hk" data-key="nav">MAP<span>N</span></button>
+    <button class="hk" data-key="radio">RADIO<span>R</span></button>
+    <button class="hk" data-key="media">MEDIA<span>M</span></button>
+    <button class="hk" data-key="apps">APPS<span>A</span></button>
+    <button class="hk" data-key="voldown">VOL&minus;<span>&darr;</span></button>
+    <button class="hk" data-key="volup">VOL+<span>&uarr;</span></button>
+    <button class="hk" data-key="tuneprev">TUNE&nbsp;&#9664;<span>&larr;</span></button>
+    <button class="hk" data-key="tunenext">TUNE&nbsp;&#9654;<span>&rarr;</span></button>
+    <button class="hk" data-key="play">PLAY<span>Enter</span></button>
   </div>
-  <div id="hint">Click the bar at the bottom to change screens &middot; Esc = home</div>
+
+  <div id="legend">
+    Mouse = touchscreen &middot; hard keys above &middot; keyboard: H home, B back, N map,
+    R radio, M media, A apps, &uarr;/&darr; volume, &larr;/&rarr; tune, Enter play, X mute
+  </div>
 </div>
+
 <audio id="audio" preload="auto"></audio>
 <script src="albumart.js"></script>
 <script src="app.js"></script>
