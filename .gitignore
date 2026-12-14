@@ -1,7 +1,8 @@
-# only the two extracted asset folders are published from the working tree
+# only the extracted asset folders are published from the working tree
 /*
 !/README.md
 !/.gitignore
 !/.gitattributes
 !/img_assets/
 !/audio_assets/
+!/font_assets/
