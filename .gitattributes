@@ -1,7 +1,8 @@
-# binary asset repository - no line-ending normalisation at all
+# binary asset repository - never touch bytes, never normalise line endings
 * -text
 *.png  binary
 *.jpg  binary
 *.jpeg binary
 *.bmp  binary
 *.pvr  binary
+*.wav  binary
