@@ -162,7 +162,32 @@ and per-object property type tables.
 | `qml_extracted/qml_inventory.csv` | 425 qrc unit paths |
 | `emulator/qml/*.html` + `manifest.json` | translated chips + screens |
 
-## Gotchas / rules
+## PHOTO CALIBRATION SPEC (from real Starlink photos, latest session)
+
+Observed layout (7" 800x480 unit):
+
+**Status bar** — left: house icon + screen title ("Settings", "Settings > General");
+centre: page dots on the home screen only; right: Wi‑Fi, Bluetooth, padlock,
+signal bars, small **SXM** wordmark, and a mute/speaker icon on some screens.
+
+**Home** — 4-column grid of tiles (photo shows 4x2):
+  Radio · Media · Phone · Map
+  Apps  · Settings · Add Shortcut
+Each tile = rounded square + **circular coloured glyph** + label underneath.
+Approx colours: Radio #a03c8c (purple), Media #d2501f (orange), Phone #4caf50 (green),
+Map #c62828 (red), Apps #f0b800 (yellow), Settings #6d6d6d (grey), Add #1e88e5 (blue).
+Background: dark blue gradient/pattern.
+
+**Settings (list)** — breadcrumb title top-left; rows with label left and value
+right-aligned in blue (#4fc3f7-ish): "VR Help Screen — On", "Home Screen Shortcuts — On",
+"Wi‑Fi — On", "Wi‑Fi Settings — Network 1"; thin separators; right-hand scrollbar
+with up/down arrow buttons and a blue thumb.
+Bottom tab bar: **General · Sound · Phone · Navigation · Vehicle** (icon + label,
+active tab highlighted).
+
+Nothing yet implemented for: page dots, tile glyphs, bottom tab bar on settings,
+scrollbar arrows. Next work: rebuild `apps` + a `settings` screen from this spec.
+
 
 
 - **Do not** run `ux_verifier` (very expensive). Verify with `node --check`, file-existence

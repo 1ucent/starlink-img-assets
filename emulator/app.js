@@ -150,29 +150,26 @@
 
   /* ================= APPS / HomepageGrid.qml ================= */
   var TILES = [
-    ['apps_weather_shortcut.png', 'Weather', 'weather'],
-    ['apps_sports_shortcut.png', 'Sports', 'weather'],
-    ['apps_stocks_shortcut.png', 'Stocks', 'weather'],
-    ['apps_gas_shortcut.png', 'Fuel Prices', 'nav'],
-    ['car_info_overview_shortcut.png', 'Overview', 'carinfo'],
-    ['car_info_performance_shortcut.png', 'Performance', 'carinfo'],
-    ['car_info_trip_shortcut.png', 'Trip', 'carinfo'],
-    ['car_info_tire_pressure_shortcut.png', 'Tyres', 'carinfo'],
-    ['car_info_maintenance_shortcut.png', 'Maintenance', 'carinfo'],
-    ['car_info_schedule_shortcut.png', 'Schedule', 'carinfo'],
-    ['car_info_prefs_shortcut.png', 'Preferences', 'diag'],
-    ['car_info_lifetime_shortcut.png', 'Lifetime', 'carinfo']
+    ['Radio',        'radio',   '#a03c8c', 'Icon/LeftButtonBar/RadioTuner/sxmIcon.png'],
+    ['Media',        'media',   '#d2501f', 'Icon/LeftButtonBar/Media/songsIcon.png'],
+    ['Phone',        'phone',   '#4caf50', 'Icon/BottomButtonBar/Phone/contactsIcon.png'],
+    ['Map',          'nav',     '#c62828', 'Icon/Nav/compass.png'],
+    ['Apps',         'weather', '#f0b800', 'Icon/Shortcuts/apps_weather_shortcut.png'],
+    ['Settings',     'diag',    '#6d6d6d', 'Icon/BottomButtonBar/Settings/generalSettingsIcon.png'],
+    ['Add Shortcut', 'apps',    '#1e88e5', 'Icon/ListItem/addEventIcon.png']
   ];
   var THEMES = ['coast', 'black', 'dark_forrest', 'dreamworks', 'rocks', 'steel_grey'];
 
   RENDER.apps = function () {
     var body = el('div', 'screen-body');
     var col = el('div', 'main-col');
-    var grid = el('div', 'app-grid');
+    var grid = el('div', 'home-grid');
     TILES.forEach(function (t) {
-      var b = el('button', 'app-tile');
-      b.innerHTML = '<img src="' + UI + 'Icon/Shortcuts/' + t[0] + '" alt=""><span>' + t[1] + '</span>';
-      b.addEventListener('click', function () { go(t[2]); });
+      var b = el('button', 'home-tile');
+      b.innerHTML = '<span class="glyph" style="background:' + t[2] + '">' +
+                    '<img src="' + UI + t[3] + '" alt=""></span>' +
+                    '<span class="lbl">' + t[0] + '</span>';
+      b.addEventListener('click', function () { go(t[1]); });
       grid.appendChild(b);
     });
     col.appendChild(grid);
