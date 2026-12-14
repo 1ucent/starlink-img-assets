@@ -1,0 +1,7 @@
+# binary asset repository - no line-ending normalisation at all
+* -text
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.bmp  binary
+*.pvr  binary
