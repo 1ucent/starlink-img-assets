@@ -7,3 +7,6 @@
 !/audio_assets/
 !/font_assets/
 !/emulator/
+!/qml_extracted/
+!/unpack_imagefs.py
+!/scan_andromeda_qml.py

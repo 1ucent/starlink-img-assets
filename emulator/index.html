@@ -49,31 +49,41 @@
         </div>
       </section>
 
-      <section class="panel" data-screen="media">
-        <div class="media-wrap">
-          <div class="np">
-            <img id="np-art" class="np-art" src="../img_assets/album_art/A0000V000.jpg" alt="">
-            <div class="np-info">
-              <div class="np-ch"><span id="np-channel">CH 001</span> &middot; SIRIUSXM</div>
-              <div class="np-title" id="np-title">Highway Chill</div>
-              <div class="np-artist" id="np-artist">Channel Art</div>
-              <div class="progress"><div id="np-fill" class="progress-fill"></div></div>
-              <div class="np-times"><span id="np-time">0:00</span><span id="np-live">LIVE</span></div>
-              <div class="transport">
-                <button class="tbtn" data-act="shuffle" title="Shuffle"><img src="../img_assets/ui_art/Icon/BottomButtonBar/Media/shuffleIconEnabled.png" alt=""></button>
-                <button class="tbtn" data-act="prev" title="Previous"><img src="../img_assets/ui_art/Icon/BottomButtonBar/Media/skipBackIcon.png" alt=""></button>
-                <button class="tbtn big" data-act="play" id="play-btn" title="Play"><img id="play-icon" src="../img_assets/ui_art/Icon/BottomButtonBar/Media/playIconEnabled.png" alt=""></button>
-                <button class="tbtn" data-act="next" title="Next"><img src="../img_assets/ui_art/Icon/BottomButtonBar/Media/skipForwardIcon.png" alt=""></button>
-                <button class="tbtn" data-act="repeat" title="Repeat"><img src="../img_assets/ui_art/Icon/BottomButtonBar/Media/repeatIconEnabled.png" alt=""></button>
+      <section class="panel" data-screen="radio">
+        <div class="radio-wrap">
+          <div class="leftbar" id="radio-bar"></div>
+          <div class="radio-main">
+            <div class="np">
+              <img id="np-art" class="np-art" src="../img_assets/album_art/A0000V000.jpg" alt="">
+              <div class="np-info">
+                <div class="np-ch"><span id="np-channel">CH 001</span> &middot; SIRIUSXM</div>
+                <div class="np-title" id="np-title">Highway Chill</div>
+                <div class="np-artist" id="np-artist">Channel Art</div>
+                <div class="progress"><div id="np-fill" class="progress-fill"></div></div>
+                <div class="np-times"><span id="np-time">0:00</span><span id="np-live">LIVE</span></div>
+                <div class="transport">
+                  <button class="tbtn" data-act="shuffle" title="Shuffle"><img src="../img_assets/ui_art/Icon/BottomButtonBar/Media/shuffleIconEnabled.png" alt=""></button>
+                  <button class="tbtn" data-act="prev" title="Previous"><img src="../img_assets/ui_art/Icon/BottomButtonBar/Media/skipBackIcon.png" alt=""></button>
+                  <button class="tbtn big" data-act="play" id="play-btn" title="Play"><img id="play-icon" src="../img_assets/ui_art/Icon/BottomButtonBar/Media/playIconEnabled.png" alt=""></button>
+                  <button class="tbtn" data-act="next" title="Next"><img src="../img_assets/ui_art/Icon/BottomButtonBar/Media/skipForwardIcon.png" alt=""></button>
+                  <button class="tbtn" data-act="repeat" title="Repeat"><img src="../img_assets/ui_art/Icon/BottomButtonBar/Media/repeatIconEnabled.png" alt=""></button>
+                </div>
               </div>
             </div>
+            <div class="chan-head">
+              <button class="pager" data-act="pageprev"><img src="../img_assets/ui_art/Icon/BottomButtonBar/Media/pageLeftIcon.png" alt=""></button>
+              <span>CHANNELS</span>
+              <button class="pager" data-act="pagenext"><img src="../img_assets/ui_art/Icon/BottomButtonBar/Media/pageRightIcon.png" alt=""></button>
+            </div>
+            <div id="chan-list" class="chan-list"></div>
           </div>
-          <div class="chan-head">
-            <button class="pager" data-act="pageprev"><img src="../img_assets/ui_art/Icon/BottomButtonBar/Media/pageLeftIcon.png" alt=""></button>
-            <span>CHANNELS</span>
-            <button class="pager" data-act="pagenext"><img src="../img_assets/ui_art/Icon/BottomButtonBar/Media/pageRightIcon.png" alt=""></button>
-          </div>
-          <div id="chan-list" class="chan-list"></div>
+        </div>
+      </section>
+
+      <section class="panel" data-screen="media">
+        <div class="media-wrap2">
+          <div class="leftbar" id="media-bar"></div>
+          <div class="browse" id="browse-list"></div>
         </div>
       </section>
 
@@ -178,21 +188,21 @@
         </div>
       </section>
 
-      <section class="panel" data-screen="settings">
+      <section class="panel" data-screen="diag">
         <div class="set-cols">
           <div class="set-col">
-            <h4>Speaker test (real 6CH tones)</h4>
+            <h4>FactorySettingsAudio.qml &mdash; speaker test</h4>
             <div class="speakers" id="speakers"></div>
-            <h4>Voice prompts (real WAVs)</h4>
+            <h4>Voice prompts</h4>
             <div class="prompts" id="prompts"></div>
           </div>
           <div class="set-col">
-            <h4>Display</h4>
+            <h4>TestPattern.qml &mdash; display test</h4>
             <div class="set-btns">
               <button data-set="patterns">Test patterns</button>
               <button data-set="font">Font specimen</button>
             </div>
-            <div id="patterns" class="patterns">
+            <div id="patterns" class="patterns on">
               <img src="../img_assets/ui_art/TestPatterns/test_pattern_colorBar.png" alt="">
               <img src="../img_assets/ui_art/TestPatterns/test_pattern_greyBar.png" alt="">
               <img src="../img_assets/ui_art/TestPatterns/test_pattern_white.png" alt="">
@@ -203,7 +213,7 @@
               <div class="fs-bold">SUBARU UI Bold</div>
               <div class="fs-light">SUBARU UI Light</div>
             </div>
-            <h4>System</h4>
+            <h4>EngineeringSystemVersion.qml</h4>
             <div class="sysinfo">
               QNX 6.6 &middot; Qt 5 &middot; artwork from <code>hmi1.ifs</code> / <code>sys1.ifs</code>
             </div>
@@ -212,6 +222,8 @@
       </section>
 
     </main>
+
+    <div id="qml-badge" class="qml-badge"></div>
 
     <footer id="bottombar"></footer>
   </div>

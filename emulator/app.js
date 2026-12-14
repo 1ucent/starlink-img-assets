@@ -22,21 +22,40 @@
 
   /* ---------------- screen switching ---------------- */
   var APP_BAR = [
-    { s: 'home',     icon: 'StatusBar/homeIconEnabled.png',                    label: 'Home' },
-    { s: 'media',    icon: 'Icon/BottomButtonBar/Media/playIconEnabled.png',   label: 'Media' },
-    { s: 'phone',    icon: 'Icon/BottomButtonBar/Phone/contactsIcon.png',      label: 'Phone' },
-    { s: 'nav',      icon: 'Icon/Nav/compass.png',                             label: 'Nav' },
-    { s: 'weather',  icon: 'Icon/BottomButtonBar/TravelLink/weatherIcon.png',  label: 'Weather' },
-    { s: 'carinfo',  icon: 'Icon/BottomButtonBar/CarInfo/statsIcon.png',       label: 'Car Info' },
-    { s: 'rvc',      icon: 'Icon/BottomButtonBar/Settings/vehicleSettingsIcon.png', label: 'Camera' },
-    { s: 'settings', icon: 'Icon/BottomButtonBar/Settings/generalSettingsIcon.png', label: 'Settings' }
+    { s: 'home',    icon: 'StatusBar/homeIconEnabled.png',                          label: 'Home' },
+    { s: 'radio',   icon: 'Icon/LeftButtonBar/RadioTuner/sxmIcon.png',              label: 'Radio' },
+    { s: 'media',   icon: 'Icon/LeftButtonBar/Media/songsIcon.png',                 label: 'Media' },
+    { s: 'nav',     icon: 'Icon/Nav/compass.png',                                   label: 'Nav' },
+    { s: 'weather', icon: 'Icon/BottomButtonBar/TravelLink/weatherIcon.png',        label: 'Weather' },
+    { s: 'carinfo', icon: 'Icon/BottomButtonBar/CarInfo/statsIcon.png',             label: 'Car Info' },
+    { s: 'phone',   icon: 'Icon/BottomButtonBar/Phone/contactsIcon.png',            label: 'Phone' },
+    { s: 'rvc',     icon: 'Icon/RearViewCamera/Park_Assist_ON.png',                 label: 'Camera' },
+    { s: 'diag',    icon: 'Icon/BottomButtonBar/Settings/generalSettingsIcon.png',  label: 'Diagnostics' }
   ];
 
   var SOURCE_ICON = {
-    home: 'StatusBar/AudioSource/sxmIcon.png', media: 'StatusBar/AudioSource/sxmIcon.png', phone: 'StatusBar/AudioSource/phoneIcon.png',
+    home: 'StatusBar/AudioSource/sxmIcon.png', radio: 'StatusBar/AudioSource/sxmIcon.png',
+    media: 'StatusBar/AudioSource/pandoraIcon.png', phone: 'StatusBar/AudioSource/phoneIcon.png',
     nav: 'StatusBar/AudioSource/entertainmentIcon.png', weather: 'StatusBar/wifi_75.png',
     carinfo: 'StatusBar/AudioSource/radioIcon.png', rvc: 'StatusBar/AudioSource/entertainmentIcon.png',
-    settings: 'StatusBar/sourceBtnEnabled.png'
+    diag: 'StatusBar/sourceBtnEnabled.png'
+  };
+  var SOURCE_LABEL = {
+    home: 'SIRIUSXM', radio: 'SIRIUSXM', media: 'MEDIA', phone: 'HANDSFREE', nav: 'NAVIGATION',
+    weather: 'TRAVEL LINK', carinfo: 'CAR INFO', rvc: 'CAMERA', diag: 'DIAGNOSTICS'
+  };
+
+  /* every screen names the QML unit it reproduces (recovered from Andromeda) */
+  var QML_UNIT = {
+    home:    'assets/widgets/HomepageGrid/HomepageGrid.qml',
+    radio:   'layouts/tunersat/SatHomeScreen.qml',
+    media:   'layouts/media/MediaBrowse.qml',
+    nav:     'layouts/SplitMap.qml + assets/widgets/Nav/NavMapArea.qml',
+    weather: 'layouts/travellink/TravelLinkLandWeather.qml',
+    carinfo: 'layouts/carinfo/CarInfoDrivingStatistics.qml',
+    phone:   'layouts/btconn/PhoneKeypad.qml',
+    rvc:     'native view (no QML unit) + Icon/RearViewCamera',
+    diag:    'layouts/diagnostics/TestPattern.qml + FactorySettingsAudio.qml'
   };
 
   function show(screen) {
@@ -49,7 +68,9 @@
     });
     var src = $('#sb-source');
     if (SOURCE_ICON[screen]) src.src = UI + SOURCE_ICON[screen];
-    $('#sb-source-label').textContent = (screen === 'media' || screen === 'home') ? 'SIRIUSXM' : screen.toUpperCase();
+    $('#sb-source-label').textContent = SOURCE_LABEL[screen] || screen.toUpperCase();
+    var badge = $('#qml-badge');
+    if (badge) badge.innerHTML = '<b>' + screen + '</b> &nbsp;qrc:///qml_production/' + QML_UNIT[screen];
   }
 
   var bar = $('#bottombar');
@@ -98,7 +119,7 @@
     { icon: 'car_info_tire_pressure_shortcut.png', label: 'Tyres',     go: 'carinfo' },
     { icon: 'car_info_maintenance_shortcut.png',label: 'Maintenance',  go: 'carinfo' },
     { icon: 'car_info_schedule_shortcut.png',   label: 'Schedule',     go: 'carinfo' },
-    { icon: 'car_info_prefs_shortcut.png',      label: 'Preferences',  go: 'settings' },
+    { icon: 'car_info_prefs_shortcut.png',      label: 'Preferences',  go: 'diag' },
     { icon: 'car_info_lifetime_shortcut.png',   label: 'Lifetime',     go: 'carinfo' }
   ];
   var tiles = $('#tiles');
@@ -366,6 +387,77 @@
       if (id === 'font') $('#font-spec').classList.toggle('on');
     });
   });
+
+  /* ---------------- real LeftButtonBar tabs + MediaBrowse list ---------------- */
+  var RADIO_TABS = [
+    { k: 'sxm',      icon: 'Icon/LeftButtonBar/RadioTuner/sxmIcon.png',  label: 'SXM' },
+    { k: 'am',       icon: 'Icon/LeftButtonBar/RadioTuner/amIcon.png',   label: 'AM' },
+    { k: 'fm',       icon: 'Icon/LeftButtonBar/RadioTuner/fmIcon.png',   label: 'FM' },
+    { k: 'featured', icon: 'Icon/LeftButtonBar/featuredIcon.png',        label: 'Featured' },
+    { k: 'presets',  icon: 'Icon/LeftButtonBar/presetsIcon.png',         label: 'Presets' }
+  ];
+  var rb = $('#radio-bar');
+  RADIO_TABS.forEach(function (t, i) {
+    var b = el('button', i === 0 ? 'on' : null,
+      '<img src="' + UI + t.icon + '" alt=""><span>' + t.label + '</span>');
+    b.addEventListener('click', function () {
+      $$('#radio-bar button').forEach(function (x) { x.classList.remove('on'); });
+      b.classList.add('on');
+      $('#np-live').textContent = t.k === 'sxm' ? 'LIVE' : t.label.toUpperCase();
+    });
+    rb.appendChild(b);
+  });
+
+  var MEDIA_TABS = [
+    { k: 'albums',    icon: 'Icon/LeftButtonBar/Media/albumsIcon.png',    label: 'Albums' },
+    { k: 'artists',   icon: 'Icon/LeftButtonBar/Media/artistIcon.png',    label: 'Artists' },
+    { k: 'songs',     icon: 'Icon/LeftButtonBar/Media/songsIcon.png',     label: 'Songs' },
+    { k: 'usb',       icon: 'Icon/LeftButtonBar/Media/usbIcon.png',       label: 'USB' },
+    { k: 'bluetooth', icon: 'Icon/LeftButtonBar/Media/bluetoothIcon.png', label: 'Bluetooth' }
+  ];
+  var BROWSE = {
+    albums: [['Greatest Hits', '14 tracks'], ['Night Drive', '11 tracks'], ['Live Sessions', '9 tracks'],
+      ['Acoustic Set', '12 tracks'], ['Best Of', '16 tracks'], ['Singles', '8 tracks']],
+    artists: [['The Weeknd', '328 songs'], ['Daft Punk', '142 songs'], ['Fleetwood Mac', '186 songs'],
+      ['Tame Impala', '97 songs'], ['Sinatra', '240 songs']],
+    songs: [['Midnight City', 'M83 / 4:03'], ['Instant Crush', 'Daft Punk / 5:37'],
+      ['Dreams', 'Fleetwood Mac / 4:17'], ['Blinding Lights', 'The Weeknd / 3:20'],
+      ['The Less I Know', 'Tame Impala / 3:36'], ['Africa', 'Toto / 4:55']],
+    usb: [['USB Drive', 'Not connected'], ['Playlists', '0 items']],
+    bluetooth: [['Pixel 9', 'Connected'], ['iPhone', 'Paired, not connected']]
+  };
+
+  function renderBrowse(key) {
+    var host = $('#browse-list');
+    if (!host) return;
+    var tab = MEDIA_TABS.filter(function (t) { return t.k === key; })[0] || MEDIA_TABS[0];
+    host.innerHTML = '';
+    var head = el('div', 'browse-head',
+      '<span>' + tab.label.toUpperCase() + '</span><span>' + (BROWSE[key] || []).length + ' items</span>');
+    host.appendChild(head);
+    (BROWSE[key] || []).forEach(function (row) {
+      var r = el('div', 'browse-row',
+        '<img src="' + UI + tab.icon + '" alt=""><span>' + row[0] + '</span><span class="meta">' + row[1] + '</span>');
+      r.addEventListener('click', function () {
+        $$('.browse-row').forEach(function (x) { x.classList.remove('on'); });
+        r.classList.add('on');
+      });
+      host.appendChild(r);
+    });
+  }
+
+  var mb = $('#media-bar');
+  MEDIA_TABS.forEach(function (t, i) {
+    var b = el('button', i === 0 ? 'on' : null,
+      '<img src="' + UI + t.icon + '" alt=""><span>' + t.label + '</span>');
+    b.addEventListener('click', function () {
+      $$('#media-bar button').forEach(function (x) { x.classList.remove('on'); });
+      b.classList.add('on');
+      renderBrowse(t.k);
+    });
+    mb.appendChild(b);
+  });
+  renderBrowse('albums');
 
   /* ---------------- fit to window ---------------- */
   function fit() {

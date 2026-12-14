@@ -9,6 +9,7 @@ disk images and binaries they came from are not in this repository.
 | [`img_assets/`](img_assets/) | **1,419 images** — `album_art/` 388 SiriusXM channel logos, `ui_art/` 929 head-unit UI bitmaps, 102 at the root |
 | [`audio_assets/`](audio_assets/) | **17 audio files** — per-channel speaker test tones, voice prompts, boot/diagnostic sounds |
 | [`font_assets/`](font_assets/) | **5 fonts** — SUBARU UI Bold/Light/Regular, the 8.7 MB `SUBARU UI ver1_10.ttf`, Meiryo |
+| [`qml_extracted/`](qml_extracted/) | **The car's real UI code, reviewed** — 425 recovered QML unit paths from `hmi/Andromeda`, plus what is/isn't recoverable |
 | [`emulator/`](emulator/) | **Runnable UI mockup** — the head-unit interface rebuilt in HTML/CSS/JS from these same assets, fully mouse-navigable |
 
 ## img_assets/ui_art — the actual head-unit interface artwork
