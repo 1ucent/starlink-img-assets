@@ -77,7 +77,8 @@ def read_binding(d, base, strings):
     else:
         value = None
     return {'property': sstr(strings, pn), 'type': VTYPES.get(vtype, vtype),
-            'value': value, 'stringIndex': sidx, 'flags': flags}
+            'value': value, 'stringIndex': sidx, 'flags': flags,
+            'objectIndex': (val & 0xFFFFFFFF) if vtype == 7 else None}
 
 
 def read_object(d, base, strings):

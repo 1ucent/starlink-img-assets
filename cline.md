@@ -108,12 +108,48 @@ disassembler (next step).
 | `qv4/qv4_units.py` | string-table enumerator (215 units by QtQuick signature) |
 | `qv4/NOTES.md` | Qt 5.5.1 struct + Moth opcode reference |
 
-### NEXT
-1. Moth disassembler for function bytecode → evaluate `Type_Script` bindings
-   (that's where `width: parent.width - 20`, `anchors.fill: parent` live).
-2. Walk `nObjects`/`rootObject` into a tree (parent = the object whose binding
-   referenced it; child refs appear as `type 7 <object N>`).
-3. Emit QML/HTML from the tree; drive the emulator.
+### STEP 2 — object tree: DONE
+`qv4/qv4_tree.py` rebuilds containment from type-7 bindings (`property -> object N`)
+and the unit's `rootObject`. All **425 trees** → `qv4/units_tree.json` (1.17 MB).
+
+Real result (SatHomeScreen.qml):
+```
+[0] AudioOutput
+  [1] MediaMetadata
+  [4] RightButtonBar        Btn4ButtonIconX=50 Btn4ButtonIconY=5 Btn4LabelY=40
+  [5] MasterButton id=trafficWeatherNowBtn   w=180 h=25
+    [7] ChinoImage id=trafficWeatherNowBtnImage  w=180 h=23
+      [9] MasterLabel id=trafficWeatherNowBtnLabel text='Traffic & Weather Now'
+```
+Objects not referenced by a type-7 binding (attached/group/behavior) appear as
+extra roots — that is expected; they are linked at runtime, not by containment.
+
+### STEP 1 — script bytecode: NOT IN THE UNIT
+Evidence gathered this session:
+- Qt 5.5.1 `CompiledData::Function` has **no code offset/size fields** (verified in
+  the real header: fields end at the QML dependency tables; `calculateSize()`
+  accounts only for tables).
+- `Binding` stores scripts as `value.compiledScriptIndex` (an index into generated
+  **native** code), and `stringIndex` (the QML source text) comes back **empty**
+  for type-6 bindings in every unit dumped.
+- `Unit` has no code table at all (header + string/function/lookup/regexp/constant/
+  class tables + objects + imports only).
+
+⇒ The JS expressions (`width: parent.width - 20`, `anchors.fill: parent`) were
+compiled to **machine code inside Andromeda** by the Qt Quick Compiler and are not
+present in the unit data. They cannot be disassembled as Moth bytecode because
+there is no Moth bytecode. Recovering them would require decompiling ARM code.
+
+What IS recoverable (and is now extracted): object tree, types, ids, imports,
+property names, **literal** values (numbers/bools/strings), object references,
+and per-object property type tables.
+
+### NEXT (revised)
+1. ~~Moth disassembler~~ — not applicable (no bytecode in units).
+2. **Emit QML/HTML from `units_tree.json`** (types + ids + literals + hierarchy).
+3. Optionally: map `compiledScriptIndex` → ARM functions in Andromeda and lift
+   simple constant-returning bindings (large effort, low yield).
+
 
 
 ## WORKING ARTIFACTS
