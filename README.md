@@ -9,6 +9,7 @@ disk images and binaries they came from are not in this repository.
 | [`img_assets/`](img_assets/) | **1,419 images** — `album_art/` 388 SiriusXM channel logos, `ui_art/` 929 head-unit UI bitmaps, 102 at the root |
 | [`audio_assets/`](audio_assets/) | **17 audio files** — per-channel speaker test tones, voice prompts, boot/diagnostic sounds |
 | [`font_assets/`](font_assets/) | **5 fonts** — SUBARU UI Bold/Light/Regular, the 8.7 MB `SUBARU UI ver1_10.ttf`, Meiryo |
+| [`emulator/`](emulator/) | **Runnable UI mockup** — the head-unit interface rebuilt in HTML/CSS/JS from these same assets, fully mouse-navigable |
 
 ## img_assets/ui_art — the actual head-unit interface artwork
 
@@ -47,6 +48,19 @@ Each folder has an index (`_image_index.csv`, `_audio_index.csv`,
 `_font_index.csv`) recording the original path inside the firmware tree, size,
 format details and SHA-256, so an asset can be traced back to the service or QML
 `source:` that loads it.
+
+## Try the UI
+
+`emulator/index.html` is a working, mouse-driven recreation of the head unit at
+the real 800x480 resolution — home tiles and themes, SiriusXM media browser with
+all 388 channel logos, turn-by-turn nav with the real arrow set, car info with
+X-MODE and tyre pressures, TravelLink weather, the rear camera with RCTA/RAEB/
+sonar overlays, and a settings screen whose speaker-test buttons play the actual
+extracted 6CH/4CH tones.
+
+Open `emulator/index.html` directly, or serve the repo root and browse to
+`/emulator/` (GitHub Pages works too). Details and limitations:
+[`emulator/README.md`](emulator/README.md).
 
 ## Credits / takedown
 
