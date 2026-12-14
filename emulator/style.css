@@ -255,3 +255,12 @@ img { display: block; }
 
 
 
+
+/* tree emitted by qv4/qv4_emit.py */
+.qml-caption { font-size:8px; color:#8fd6ff; opacity:.85; padding:2px 4px; }
+.qml-obj { border:1px solid rgba(255,255,255,.14); border-radius:4px; padding:2px 5px; margin:2px 0; font-size:7.5px; color:#cfe4f5; }
+.qml-obj::before { content: attr(data-type); color:#8fd6ff; margin-right:5px; }
+.qml-obj[data-id]:not([data-id=''])::after { content: ' #' attr(data-id); color:#ffd479; }
+.qml-text { color:#e9eef4; }
+
+.screen-body > .qml-mount { position:absolute; left:10px; right:10px; bottom:16px; height:58px; z-index:15; opacity:.96; }

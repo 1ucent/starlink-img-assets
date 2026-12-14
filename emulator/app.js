@@ -134,7 +134,17 @@
   }
 
   function withStrip(node, screenName) {
-    node.appendChild(strip(screenName));
+    var box = el('div', 'qml-mount');
+    box.dataset.src = 'qrc:///qml_production/' + (UNIT[screenName] || '');
+    box.innerHTML = '<div class="qml-caption">loading ' + screenName + '.html</div>';
+    fetch('qml/' + screenName + '.html').then(function (r) {
+      return r.ok ? r.text() : '';
+    }).then(function (txt) {
+      box.innerHTML = txt || '<div class="qml-caption">no emitted unit</div>';
+    }).catch(function () {
+      box.innerHTML = '<div class="qml-caption">emit failed</div>';
+    });
+    node.appendChild(box);
     return node;
   }
 
